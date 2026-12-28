@@ -45,16 +45,25 @@ const html = path.join(here, 'harness.html').replace(/\\/g, '/');
 function findChromium() {
   const root = path.join(process.env.LOCALAPPDATA ?? '', 'ms-playwright');
   const fs = require('node:fs');
-  if (!fs.existsSync(root)) return null;
-  for (const dir of fs.readdirSync(root)) {
-    if (!dir.startsWith('chromium-')) continue;
-    for (const rel of [
-      'chrome-win\\chrome.exe',
-      'chrome-win64\\chrome.exe',
-    ]) {
-      const exe = path.join(root, dir, rel);
-      if (fs.existsSync(exe)) return exe;
+  if (fs.existsSync(root)) {
+    for (const dir of fs.readdirSync(root)) {
+      if (!dir.startsWith('chromium-')) continue;
+      for (const rel of [
+        'chrome-win\\chrome.exe',
+        'chrome-win64\\chrome.exe',
+      ]) {
+        const exe = path.join(root, dir, rel);
+        if (fs.existsSync(exe)) return exe;
+      }
     }
+  }
+  // 没装 Playwright 自带的 chromium 时复用系统 Edge/Chrome，不新增依赖。
+  for (const exe of [
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  ]) {
+    if (fs.existsSync(exe)) return exe;
   }
   return null;
 }

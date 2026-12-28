@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DSH rc5 sidebar-fit fixture</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: #111; color: #eee; font: 13px/1.4 sans-serif; }
+  #app { height: 100%; width: 300px; }
+  /* Mirrors dsh-client-ui-sidebar@0.3.0-rc.5 SidebarRoot.module.css (compact fixture). */
+  .wtg9ga_root { --sidebar-inline-padding: 8px; display: flex; flex-direction: column; height: 100%; padding: 6px 8px; box-sizing: border-box; background: #1d1f23; }
+  .wtg9ga_logoRow { flex: none; height: 60px; padding: 8px 0 8px 8px; box-sizing: border-box; display: flex; align-items: center; }
+  .wtg9ga_newSessionRow { flex: none; display: flex; margin: 0 8px 6px; }
+  .wtg9ga_newSessionRow > button { width: 100%; height: 38px; border: 0; border-radius: 8px; }
+  .wtg9ga_scrollRegion { margin-top: 4px; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; container-type: size; }
+  .wtg9ga_scrollArea { flex: 1; min-height: 0; display: grid; grid-template-columns: 4px minmax(0, 1fr) calc(var(--sidebar-inline-padding) - 2px); grid-template-rows: 8px max-content 2px max-content; align-content: start; margin-left: -4px; margin-right: calc(2px - var(--sidebar-inline-padding)); overflow-x: hidden; overflow-y: auto; container-type: scroll-state; scrollbar-width: none; }
+  .wtg9ga_scrollArea::before { content: ""; grid-column: 2; grid-row: 1; pointer-events: none; }
+  .wtg9ga_scrollArea::after { content: ""; grid-column: 2; grid-row: 3; pointer-events: none; }
+  .wtg9ga_panelList { grid-column: 2; grid-row: 2; flex: none; display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+  .wtg9ga_panelEntry { position: relative; display: flex; border-inline: 3px solid transparent; border-radius: 8px; background-clip: padding-box; }
+  .wtg9ga_panelEntryWide .wtg9ga_panelRow { width: 100%; margin: 0; border-inline: 0; padding-right: 38px; background: transparent; }
+  .wtg9ga_panelRow { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 32px; padding: 5px 9px; box-sizing: border-box; border: none; border-inline: 3px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; line-height: 22px; text-align: left; cursor: pointer; }
+  .wtg9ga_panelGlyph { display: inline-flex; flex: none; width: 16px; height: 16px; }
+  .wtg9ga_panelTitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wtg9ga_moreAnchor { display: flex; flex-direction: column; }
+  .wtg9ga_regionArea { grid-column: 2; grid-row: 4; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+  .ws-root { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; background: #17191c; }
+  .ws-root:not(.rail) { flex: none; max-height: 100cqh; }
+  .ws-head { flex: none; height: 44px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid #333; }
+  .ws-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .ws-item { height: 36px; padding: 0 12px; display: flex; align-items: center; border-bottom: 1px solid #25272b; }
+  .wtg9ga_footArea { flex: none; display: flex; flex-direction: column; }
+  .wtg9ga_footerActions, .wtg9ga_settingsArea { flex: none; width: 100%; }
+  .wtg9ga_footerActions { height: 36px; }
+  .wtg9ga_settingsArea { height: 36px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="wtg9ga_root" data-fixture="rc5">
+    <div class="wtg9ga_logoRow"><b>DeepSeek Harness</b></div>
+    <div class="wtg9ga_newSessionRow"><button type="button">新建会话</button></div>
+    <div class="wtg9ga_scrollRegion">
+      <div class="wtg9ga_scrollArea" data-sidebar-scrollport>
+        <nav class="wtg9ga_panelList" aria-label="plugins">
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">会话</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">文件</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">终端</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">浏览器</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">更多面板 A</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">更多面板 B</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">更多面板 C</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">更多面板 D</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">更多面板 E</span></button></div>
+          <div class="wtg9ga_panelEntry wtg9ga_panelEntryWide"><button type="button" class="wtg9ga_panelRow"><span class="wtg9ga_panelGlyph">◆</span><span class="wtg9ga_panelTitle">更多面板 F</span></button></div>
+          <div class="wtg9ga_moreAnchor"><button type="button" class="wtg9ga_panelRow" aria-haspopup="menu"><span class="wtg9ga_panelGlyph">…</span><span class="wtg9ga_panelTitle">更多</span></button></div>
+        </nav>
+        <div class="wtg9ga_regionArea">
+          <div class="ws-root" id="workspace">
+            <div class="ws-head">工作区 · 会话列表</div>
+            <div class="ws-scroll" id="workspace-scroll">
+              <div class="ws-item">会话 01</div><div class="ws-item">会话 02</div><div class="ws-item">会话 03</div><div class="ws-item">会话 04</div><div class="ws-item">会话 05</div><div class="ws-item">会话 06</div><div class="ws-item">会话 07</div><div class="ws-item">会话 08</div><div class="ws-item">会话 09</div><div class="ws-item">会话 10</div><div class="ws-item">会话 11</div><div class="ws-item">会话 12</div><div class="ws-item">会话 13</div><div class="ws-item">会话 14</div><div class="ws-item">会话 15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="wtg9ga_scrollFade" aria-hidden="true"></span>
+    </div>
+    <div class="wtg9ga_footArea"><div class="wtg9ga_footerActions">操作栏</div><div class="wtg9ga_settingsArea">设置</div></div>
+  </div>
+</div>
+<script>
+  window.__ModuleLoader__ = { load(def) { window.__sfDef = def; } };
+</script>
+<script src="../lib/client.js"></script>
+<script>
+  window.__sfModule = window.__sfDef.factory(() => { throw new Error('no require expected'); });
+  window.__sfModule.apply({ effect(fn) { window.__sfCleanup = fn(); } });
+</script>
+</body>
+</html>
