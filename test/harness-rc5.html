@@ -56,10 +56,14 @@
           <div class="wtg9ga_moreAnchor"><button type="button" class="wtg9ga_panelRow" aria-haspopup="menu"><span class="wtg9ga_panelGlyph">…</span><span class="wtg9ga_panelTitle">更多</span></button></div>
         </nav>
         <div class="wtg9ga_regionArea">
-          <div class="ws-root" id="workspace">
-            <div class="ws-head">工作区 · 会话列表</div>
-            <div class="ws-scroll" id="workspace-scroll">
-              <div class="ws-item">会话 01</div><div class="ws-item">会话 02</div><div class="ws-item">会话 03</div><div class="ws-item">会话 04</div><div class="ws-item">会话 05</div><div class="ws-item">会话 06</div><div class="ws-item">会话 07</div><div class="ws-item">会话 08</div><div class="ws-item">会话 09</div><div class="ws-item">会话 10</div><div class="ws-item">会话 11</div><div class="ws-item">会话 12</div><div class="ws-item">会话 13</div><div class="ws-item">会话 14</div><div class="ws-item">会话 15</div>
+          <!-- 真实 rc5 的 sidebar.workspaces 插槽在 regionArea 与 WorkspaceBrowser 根之间多一层 display:contents 的包装。
+               直接子 max-height 只会落在这层无盒子的包装上，根仍按外层 cqh 撑到整列并被 regionArea 裁掉底部。 -->
+          <div data-slot-wrapper style="display: contents">
+            <div class="ws-root" id="workspace">
+              <div class="ws-head">工作区 · 会话列表</div>
+              <div class="ws-scroll" id="workspace-scroll">
+                <div class="ws-item">会话 01</div><div class="ws-item">会话 02</div><div class="ws-item">会话 03</div><div class="ws-item">会话 04</div><div class="ws-item">会话 05</div><div class="ws-item">会话 06</div><div class="ws-item">会话 07</div><div class="ws-item">会话 08</div><div class="ws-item">会话 09</div><div class="ws-item">会话 10</div><div class="ws-item">会话 11</div><div class="ws-item">会话 12</div><div class="ws-item">会话 13</div><div class="ws-item">会话 14</div><div class="ws-item">会话 15</div>
+              </div>
             </div>
           </div>
         </div>
