@@ -28,7 +28,7 @@
 - `ResizeObserver` 只看侧栏根节点，**不看工作区**——工作区高度是插件自己写 `minHeight` 写出来的，观察它就是自己给自己回火。
 - 所有写 DOM 的位置都先做等值判断，避免自己的改动再次触发 observer 形成回环。
 - 隐藏行用 `.sidebar-fit-hidden{display:none!important}`，不卸载节点，所以「更多」浮层里点一下就是复用原按钮的 `click()`，无需重放路由逻辑。
-- **rc5 的 `regionArea` 自设 `container-type:size`**：官方 `sidebar.workspaces` 插槽在 `regionArea` 与 WorkspaceBrowser 根之间还有一层 `display:contents` 包装，直接给 `regionArea` 的子节点写 `max-height:100%` 只会落在这层没有盒子的包装上；工作区根仍按整条侧栏的 `100cqh` 撑高，底部被 `overflow:hidden` 裁掉，滚轮在展开会话附近就停住。让 `regionArea` 成为尺寸查询容器后，根的 `max-height:100cqh` 直接以预算高度为基准，内部的会话滚动器正常工作。`test/harness-rc5.html` 保留了这层包装做回归。
+- **rc2 的 `regionArea` 自设 `container-type:size`**：官方 `sidebar.workspaces` 插槽在 `regionArea` 与 WorkspaceBrowser 根之间还有一层 `display:contents` 包装，直接给 `regionArea` 的子节点写 `max-height:100%` 只会落在这层没有盒子的包装上；工作区根仍按整条侧栏的 `100cqh` 撑高，底部被 `overflow:hidden` 裁掉，滚轮在展开会话附近就停住。让 `regionArea` 成为尺寸查询容器后，根的 `max-height:100cqh` 直接以预算高度为基准，内部的会话滚动器正常工作。`test/harness-rc2.html` 按 0.4.0-rc.2 的真实 `--dsh-sidebar-*` 变量和容器查询规则保留了这层包装做回归。
 
 ## 性能
 
@@ -54,6 +54,7 @@
 ```powershell
 node --check lib\client.js      # 语法
 node test\contract.mjs          # 模块契约（构造 factory/apply，空页面下 apply 不抛）
+node test\rc2-browser.mjs       # DSH 0.4.0-rc.2 侧栏结构、拖拽、收纳与清理
 node test\perf.mjs              # 浏览器性能回归 + 逐行收纳校验（需要本机 playwright）
 ```
 

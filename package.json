@@ -1,6 +1,6 @@
 {
   "name": "dsh-sidebar-fit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DSH 侧栏空间分配器：给工作区会话区留一条可拖动的保底高度，超出的插件面板行自动收进「更多」行内浮层。",
   "type": "module",
   "main": "index.js",
@@ -19,8 +19,8 @@
   ],
   "scripts": {
     "check": "node --check lib/client.js",
-    "test": "node test/contract.mjs && node test/rc5-browser.mjs",
-    "test:rc5": "node test/rc5-browser.mjs",
+    "test": "node test/contract.mjs && node test/rc2-browser.mjs",
+    "test:rc2": "node test/rc2-browser.mjs",
     "perf": "node test/perf.mjs"
   },
   "keywords": [

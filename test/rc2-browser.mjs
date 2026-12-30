@@ -1,12 +1,12 @@
 /**
- * DSH 0.3.0-rc.5 侧栏真实 DOM/CSS 回归台。
+ * DSH 0.4.0-rc.2 侧栏真实 DOM/CSS 回归台。
  *
- * 结构与样式取自安装包 @deepseek-ai/dsh-client-ui-sidebar 0.3.0-rc.5：
+ * 结构与样式取自安装包 @deepseek-ai/dsh-client-ui-sidebar 0.4.0-rc.2：
  *   outer.root > logoRow + newSessionRow + scrollRegion(size container)
  *     > scrollArea(grid, scrollport) > nav.panelList + regionArea(workspace > workspaceScroll) + handle
  *   workspace 在非 rail 态是 `flex:none; max-height:100cqh`，内部滚动器独立。
  * 验证：预算不令 scrollArea 可滚动、分界线在可视区域可命中、拖拽/键盘/收纳/rail/teardown 保留。
- * 用法：node test/rc5-browser.mjs；与 perf.mjs 共用本机 profile 里的 playwright，不新增依赖。
+ * 用法：node test/rc2-browser.mjs；与 perf.mjs 共用本机 profile 里的 playwright，不新增依赖。
  */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -57,8 +57,9 @@ const browser = await pw.chromium.launch({ executablePath: exe });
 const page = await browser.newPage({ viewport: { width: 340, height: 720 } });
 const errors = [];
 page.on('pageerror', (err) => errors.push(String(err)));
-await page.goto('file:///' + path.join(here, 'harness-rc5.html').replace(/\\/g, '/'));
-await page.waitForTimeout(450);
+await page.goto('file:///' + path.join(here, 'harness-rc2.html').replace(/\\/g, '/'));
+// 启动可能经过 rAF + 启动重试；等待实际 DOM 产物，不用固定睡眠猜时机。
+await page.waitForSelector('.sidebar-fit-handle', { timeout: 5000 });
 
 const snap = () => page.evaluate(() => {
   const root = document.querySelector('.wtg9ga_root');
@@ -85,7 +86,7 @@ const snap = () => page.evaluate(() => {
 const initial = await snap();
 console.log('INITIAL', JSON.stringify(initial));
 
-// 1) 回归：rc5 的 workspace 自身可用 100cqh，且滚动必须留在 workspace 内部，而不是外层 sidebar 滚动区。
+// 1) 回归：rc2 的 workspace 自身可用 100cqh，且滚动必须留在 workspace 内部，而不是外层 sidebar 滚动区。
 assert.equal(initial.handle === null, false, '分界线未创建');
 assert.equal(initial.handle.display, '', '宽侧栏下分界线应可见');
 assert.ok(initial.workspaceScroll.scrollHeight > initial.workspaceScroll.clientHeight, '工作区内部应当可滚动');
@@ -185,5 +186,5 @@ assert.equal(cleaned.nav.maxHeight, '', 'teardown 应清理 nav maxHeight');
 assert.equal(cleaned.nav.hidden, 0, 'teardown 应恢复隐藏行');
 
 assert.deepEqual(errors, [], '页面不应出现未捕获异常');
-console.log('OK: rc5 sidebar-fit 兼容回归通过');
+console.log('OK: rc2 sidebar-fit 兼容回归通过');
 await browser.close();

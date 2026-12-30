@@ -2,27 +2,31 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>DSH rc5 sidebar-fit fixture</title>
+<title>DSH 0.4.0-rc.2 sidebar-fit fixture</title>
 <style>
   html, body { margin: 0; height: 100%; }
   body { background: #111; color: #eee; font: 13px/1.4 sans-serif; }
   #app { height: 100%; width: 300px; }
-  /* Mirrors dsh-client-ui-sidebar@0.3.0-rc.5 SidebarRoot.module.css (compact fixture). */
-  .wtg9ga_root { --sidebar-inline-padding: 8px; display: flex; flex-direction: column; height: 100%; padding: 6px 8px; box-sizing: border-box; background: #1d1f23; }
+  /* Mirrors dsh-client-ui-sidebar@0.4.0-rc.2 SidebarRoot.module.css (compact fixture). */
+  .wtg9ga_root { --dsh-sidebar-inline-padding: 8px; --dsh-sidebar-row-padding: 12px; --dsh-sidebar-label-gap: 6px; --dsh-sidebar-paint-inset: 3px; display: flex; flex-direction: column; height: 100%; padding: 6px var(--dsh-sidebar-inline-padding); box-sizing: border-box; background: #1d1f23; }
   .wtg9ga_logoRow { flex: none; height: 60px; padding: 8px 0 8px 8px; box-sizing: border-box; display: flex; align-items: center; }
   .wtg9ga_newSessionRow { flex: none; display: flex; margin: 0 8px 6px; }
   .wtg9ga_newSessionRow > button { width: 100%; height: 38px; border: 0; border-radius: 8px; }
-  .wtg9ga_scrollRegion { margin-top: 4px; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; container-type: size; }
-  .wtg9ga_scrollArea { flex: 1; min-height: 0; display: grid; grid-template-columns: 4px minmax(0, 1fr) calc(var(--sidebar-inline-padding) - 2px); grid-template-rows: 8px max-content 2px max-content; align-content: start; margin-left: -4px; margin-right: calc(2px - var(--sidebar-inline-padding)); overflow-x: hidden; overflow-y: auto; container-type: scroll-state; scrollbar-width: none; }
+  .wtg9ga_scrollRegion { margin-top: 4px; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .wtg9ga_root:not(.wtg9ga_collapsed) .wtg9ga_scrollRegion { container-type: size; }
+  .wtg9ga_scrollArea { flex: 1; min-height: 0; display: grid; grid-template-columns: 4px minmax(0, 1fr) calc(var(--dsh-sidebar-inline-padding) - 2px); grid-template-rows: 8px max-content 2px max-content; align-content: start; margin-left: -4px; margin-right: calc(2px - var(--dsh-sidebar-inline-padding)); overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+  .wtg9ga_root:not(.wtg9ga_collapsed) .wtg9ga_scrollArea { container-type: scroll-state; }
   .wtg9ga_scrollArea::before { content: ""; grid-column: 2; grid-row: 1; pointer-events: none; }
   .wtg9ga_scrollArea::after { content: ""; grid-column: 2; grid-row: 3; pointer-events: none; }
   .wtg9ga_panelList { grid-column: 2; grid-row: 2; flex: none; display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
-  .wtg9ga_panelEntry { position: relative; display: flex; border-inline: 3px solid transparent; border-radius: 8px; background-clip: padding-box; }
+  .wtg9ga_panelEntry { position: relative; display: flex; border-inline: var(--dsh-sidebar-paint-inset) solid transparent; border-radius: 8px; background-clip: padding-box; }
+  .wtg9ga_panelEntryWide > *:first-child { flex: 1; min-width: 0; }
   .wtg9ga_panelEntryWide .wtg9ga_panelRow { width: 100%; margin: 0; border-inline: 0; padding-right: 38px; background: transparent; }
-  .wtg9ga_panelRow { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 32px; padding: 5px 9px; box-sizing: border-box; border: none; border-inline: 3px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; line-height: 22px; text-align: left; cursor: pointer; }
+  .wtg9ga_panelRow { display: flex; align-items: center; gap: var(--dsh-sidebar-label-gap); margin: 0; min-height: 32px; padding: 5px calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset)); box-sizing: border-box; border: none; border-inline: var(--dsh-sidebar-paint-inset) solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; line-height: 22px; text-align: left; cursor: pointer; }
   .wtg9ga_panelGlyph { display: inline-flex; flex: none; width: 16px; height: 16px; }
   .wtg9ga_panelTitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .wtg9ga_moreAnchor { display: flex; flex-direction: column; }
+  .wtg9ga_moreMenu { width: 288px; max-width: calc(100vw - 24px); }
   .wtg9ga_regionArea { grid-column: 2; grid-row: 4; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
   .ws-root { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; background: #17191c; }
   .ws-root:not(.rail) { flex: none; max-height: 100cqh; }
@@ -37,7 +41,7 @@
 </head>
 <body>
 <div id="app">
-  <div class="wtg9ga_root" data-fixture="rc5">
+  <div class="wtg9ga_root" data-fixture="rc2">
     <div class="wtg9ga_logoRow"><b>DeepSeek Harness</b></div>
     <div class="wtg9ga_newSessionRow"><button type="button">新建会话</button></div>
     <div class="wtg9ga_scrollRegion">
@@ -56,7 +60,7 @@
           <div class="wtg9ga_moreAnchor"><button type="button" class="wtg9ga_panelRow" aria-haspopup="menu"><span class="wtg9ga_panelGlyph">…</span><span class="wtg9ga_panelTitle">更多</span></button></div>
         </nav>
         <div class="wtg9ga_regionArea">
-          <!-- 真实 rc5 的 sidebar.workspaces 插槽在 regionArea 与 WorkspaceBrowser 根之间多一层 display:contents 的包装。
+          <!-- 真实 rc2 的 sidebar.workspaces 插槽在 regionArea 与 WorkspaceBrowser 根之间仍有一层 display:contents 的包装。
                直接子 max-height 只会落在这层无盒子的包装上，根仍按外层 cqh 撑到整列并被 regionArea 裁掉底部。 -->
           <div data-slot-wrapper style="display: contents">
             <div class="ws-root" id="workspace">
